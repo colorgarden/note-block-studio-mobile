@@ -52,7 +52,7 @@ class InstrumentBar extends StatelessWidget {
                       duration: const Duration(milliseconds: 120),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: selected ? inst.color.withOpacity(0.28) : NbsTheme.surfaceAlt,
+                        color: selected ? inst.color.withAlpha(72) : NbsTheme.surfaceAlt,
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(
                           color: selected ? inst.color : NbsTheme.border,

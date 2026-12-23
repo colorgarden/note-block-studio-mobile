@@ -93,7 +93,7 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                     decoration: BoxDecoration(
-                      color: NbsTheme.outOfRangeRed.withOpacity(0.25),
+                      color: NbsTheme.outOfRangeRed.withAlpha(64),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: const Text(

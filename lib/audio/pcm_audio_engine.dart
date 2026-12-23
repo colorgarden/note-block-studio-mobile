@@ -12,14 +12,12 @@ class _ActiveVoice {
   final double step; // playback pitch multiplier * (sampleRate / outRate)
   final double gainL;
   final double gainR;
-  final int priority;
 
   _ActiveVoice({
     required this.buffer,
     required this.step,
     required this.gainL,
     required this.gainR,
-    this.priority = 0,
   }) : position = 0.0;
 
   bool get finished => position >= buffer.length - 1;

@@ -8,7 +8,6 @@ import '../../core/io/branch_exporter.dart';
 import '../../core/io/datapack_exporter.dart';
 import '../../core/io/midi_codec.dart';
 import '../../core/io/schematic_exporter.dart';
-import '../../core/models/nbs_models.dart';
 import '../../platform/native_bridge.dart';
 import '../dialogs/studio_dialogs.dart';
 import '../theme/nbs_theme.dart';
@@ -613,7 +612,7 @@ class _StudioScreenState extends State<StudioScreen> {
   Widget _buildSelectionActionBar() {
     return Container(
       height: 34,
-      color: NbsTheme.accent.withOpacity(0.16),
+      color: NbsTheme.accent.withAlpha(41),
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: ListView(
         scrollDirection: Axis.horizontal,
@@ -655,7 +654,7 @@ class _StudioScreenState extends State<StudioScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 7),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: danger ? NbsTheme.outOfRangeRed.withOpacity(0.25) : NbsTheme.surface,
+            color: danger ? NbsTheme.outOfRangeRed.withAlpha(64) : NbsTheme.surface,
             borderRadius: BorderRadius.circular(4),
             border: Border.all(color: danger ? NbsTheme.outOfRangeRed : NbsTheme.border),
           ),

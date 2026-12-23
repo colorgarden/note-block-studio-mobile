@@ -32,10 +32,7 @@ class NbsTheme {
           fontWeight: FontWeight.w600,
         ),
       ),
-      dialogTheme: DialogTheme(
-        backgroundColor: surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+      cardColor: surface,
       dividerColor: border,
       sliderTheme: const SliderThemeData(
         activeTrackColor: accent,

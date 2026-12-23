@@ -171,7 +171,6 @@ class _NoteGridCanvasState extends State<NoteGridCanvas> {
     final song = widget.controller.song;
     final totalTicks = math.max(song.songLength + 64, 160);
     final totalWidth = totalTicks * widget.controller.cellWidth;
-    final totalHeight = math.max(1, song.layers.length) * widget.controller.cellHeight;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -285,7 +284,7 @@ class _MiniScrollbar extends StatelessWidget {
                 bottom: 1,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: NbsTheme.accent.withOpacity(0.7),
+                    color: NbsTheme.accent.withAlpha(178),
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -419,9 +418,9 @@ class _GridPainter extends CustomPainter {
 
     // Horizontal layer lines & muted shading
     final rowLine = Paint()
-      ..color = NbsTheme.border.withOpacity(0.45)
+      ..color = NbsTheme.border.withAlpha(115)
       ..strokeWidth = 0.7;
-    final mutedRow = Paint()..color = Colors.black.withOpacity(0.28);
+    final mutedRow = Paint()..color = Colors.black.withAlpha(72);
 
     for (int l = startLayer; l <= endLayer; l++) {
       final y = l * ch - scrollY;
@@ -433,10 +432,10 @@ class _GridPainter extends CustomPainter {
 
     // Vertical tick & measure lines
     final tickLine = Paint()
-      ..color = NbsTheme.border.withOpacity(0.35)
+      ..color = NbsTheme.border.withAlpha(90)
       ..strokeWidth = 0.6;
     final beatLine = Paint()
-      ..color = NbsTheme.border.withOpacity(0.75)
+      ..color = NbsTheme.border.withAlpha(191)
       ..strokeWidth = 0.9;
     final measureLine = Paint()
       ..color = Colors.white24
@@ -481,7 +480,7 @@ class _GridPainter extends CustomPainter {
 
         // Base note block color scaled slightly by velocity
         final velAlpha = (0.45 + 0.55 * (note.velocity / 100.0)).clamp(0.35, 1.0);
-        notePaint.color = inst.color.withOpacity(velAlpha);
+        notePaint.color = inst.color.withAlpha((velAlpha * 255).round());
         canvas.drawRRect(rrect, notePaint);
 
         // Velocity mini-bar on left edge

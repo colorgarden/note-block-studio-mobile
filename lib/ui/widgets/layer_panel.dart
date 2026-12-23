@@ -69,7 +69,7 @@ class LayerPanel extends StatelessWidget {
                   height: rowH,
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
-                    color: i.isEven ? NbsTheme.surface : NbsTheme.bgDark.withOpacity(0.7),
+                    color: i.isEven ? NbsTheme.surface : NbsTheme.bgDark.withAlpha(178),
                     border: const Border(
                       bottom: BorderSide(color: NbsTheme.border, width: 0.6),
                     ),
