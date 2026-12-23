@@ -354,7 +354,7 @@ class _BinaryReader {
 }
 
 class _BinaryWriter {
-  final BytesBuilder _builder = BytesBuilder(copy: false);
+  final BytesBuilder _builder = BytesBuilder();
   final ByteData _tmp = ByteData(4);
 
   void writeUint8(int v) => _builder.addByte(v & 0xFF);

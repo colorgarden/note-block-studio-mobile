@@ -63,23 +63,12 @@ jobs:
 
       - name: Build HarmonyOS 5.0+ Unsigned HAP (Release)
         run: |
-          # Build Flutter AOT + HAR assets for ohos-arm64 without code signing
-          flutter build hap --target-platform=ohos-arm64 --release --no-codesign || \
-          flutter build hap --target-platform=ohos-arm64 --release || true
-
-          # Ensure unsigned HAP is assembled via hvigorw even if flutter wrapper stops at signing check
-          if ! ls build/ohos/hap/*.hap ohos/entry/build/default/outputs/default/*.hap 2>/dev/null; then
-            cd ohos
-            ohpm install --all || true
-            hvigorw assembleHap --mode module -p module=entry@default -p buildMode=release --no-daemon
-          fi
-          find build ohos -name '*.hap' -ls
+          flutter build hap --target-platform=ohos-arm64 --release --no-codesign
+          ls -lh ohos/entry/build/default/outputs/default/*.hap
 
       - name: Upload HarmonyOS Unsigned HAP
         uses: actions/upload-artifact@v4
         with:
           name: NoteBlockStudio-HarmonyOS5-Unsigned-HAP
-          path: |
-            build/ohos/hap/*.hap
-            ohos/entry/build/default/outputs/default/*.hap
+          path: ohos/entry/build/default/outputs/default/*.hap
           if-no-files-found: error
