@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Note Block Studio Mobile"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Open Note Block Studio for HarmonyOS 5.0+"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Note Block Studio"
+    }
+  ]
+}

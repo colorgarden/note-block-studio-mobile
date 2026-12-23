@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+build/
+.idea/
+*.iml
+android/local.properties
+android/.gradle/
+ohos/.hvigor/
+ohos/oh_modules/
+ohos/entry/build/
+ohos/entry/oh_modules/
+ohos/build/
+ohos/har/

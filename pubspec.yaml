@@ -1,0 +1,20 @@
+name: note_block_studio_mobile
+description: Full-featured Open Note Block Studio for Android and HarmonyOS 5.0+ (OpenHarmony Flutter)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sounds/

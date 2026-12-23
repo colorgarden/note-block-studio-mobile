@@ -1,0 +1,85 @@
+name: Build Android APK & HarmonyOS 5.0+ Unsigned HAP
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze & Run Unit Tests
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+
+      - name: Build Android Release APK
+        run: flutter build apk --release
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoteBlockStudio-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  build-harmonyos-unsigned:
+    name: Build HarmonyOS 5.0+ Unsigned HAP
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/niuhuan/harmony-next-flutter-pipeline-docker/image:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Flutter OHOS Environment
+        run: flutter doctor -v || true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build HarmonyOS 5.0+ Unsigned HAP (Release)
+        run: |
+          # Build Flutter AOT + HAR assets for ohos-arm64 without code signing
+          flutter build hap --target-platform=ohos-arm64 --release --no-codesign || \
+          flutter build hap --target-platform=ohos-arm64 --release || true
+
+          # Ensure unsigned HAP is assembled via hvigorw even if flutter wrapper stops at signing check
+          if ! ls build/ohos/hap/*.hap ohos/entry/build/default/outputs/default/*.hap 2>/dev/null; then
+            cd ohos
+            ohpm install --all || true
+            hvigorw assembleHap --mode module -p module=entry@default -p buildMode=release --no-daemon
+          fi
+          find build ohos -name '*.hap' -ls
+
+      - name: Upload HarmonyOS Unsigned HAP
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoteBlockStudio-HarmonyOS5-Unsigned-HAP
+          path: |
+            build/ohos/hap/*.hap
+            ohos/entry/build/default/outputs/default/*.hap
+          if-no-files-found: error

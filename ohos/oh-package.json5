@@ -1,0 +1,15 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "note_block_studio_mobile",
+  "version": "1.0.0",
+  "description": "Open Note Block Studio for HarmonyOS 5.0+ (OpenHarmony Flutter)",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  },
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19"
+  },
+  "overrides": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  }
+}
